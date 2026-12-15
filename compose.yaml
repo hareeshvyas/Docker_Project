@@ -1,0 +1,30 @@
+services:
+  mongodb:
+    image: mongodb:1.0.0
+    build: ./mongodb
+    container_name: mongodb 
+
+  catalogue:
+    image: catalogue:1.0.0
+    build: ./catalogue
+    container_name: catalogue
+    depends_on:
+      - mongodb
+
+  redis:
+    image: redis:1.0.0  
+    build: ./redis
+    container_name: redis
+
+  user:
+    image: user:1.0.0
+    build: ./user
+    container_name: user
+    depends_on:
+      - mongodb
+      - redis
+      
+networks:
+  default:
+    name: roboshop
+    driver: bridge
