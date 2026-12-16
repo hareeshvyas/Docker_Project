@@ -28,9 +28,9 @@ services:
     build: ./cart
     container_name: cart
     environment:
-       CATALOGUE_URL: catalogue
-       REDIS_URL: redis
-       CATALOGUE_PORT: 8080
+       CATALOGUE_URL: "catalogue"
+       REDIS_URL: "redis"
+       CATALOGUE_PORT: "8080"
     depends_on:
       - catalogue
       - redis  
